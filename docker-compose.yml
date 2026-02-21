@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  polymarket-redeemer:
+    build: .
+    container_name: polymarket-redeemer
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./config.json:/app/config.json:ro
+    environment:
+      - NODE_ENV=production
+      - AUTO_START=true

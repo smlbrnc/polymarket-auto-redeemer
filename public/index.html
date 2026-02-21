@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polymarket Auto Redeemer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Polymarket Auto Redeemer</h1>
+    </header>
+
+    <section class="panel status-panel">
+      <h2>Durum</h2>
+      <div class="status-grid">
+        <div class="status-item">
+          <span class="label">Cüzdan</span>
+          <span id="wallet" class="value">-</span>
+        </div>
+        <div class="status-item">
+          <span class="label">Otomatik Redeem</span>
+          <span id="autoStatus" class="value">Pasif</span>
+        </div>
+        <div class="status-item">
+          <span class="label">Son kontrol</span>
+          <span id="lastCheck" class="value">-</span>
+        </div>
+        <div class="status-item">
+          <span class="label">Sonraki kontrol</span>
+          <span id="nextCheck" class="value">-</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel settings-panel">
+      <h2>Ayarlar</h2>
+      <div class="form-row">
+        <label for="interval">Kontrol aralığı (dakika)</label>
+        <input type="number" id="interval" min="1" max="60" value="5">
+        <button type="button" id="saveSettings">Kaydet</button>
+      </div>
+    </section>
+
+    <section class="panel controls-panel">
+      <h2>İşlemler</h2>
+      <div class="button-row">
+        <button type="button" id="btnRedeem">Redeem Now</button>
+        <button type="button" id="btnCheck">Pozisyonları Kontrol Et</button>
+        <button type="button" id="btnStartAuto">Otomatik Başlat</button>
+        <button type="button" id="btnStopAuto">Otomatik Durdur</button>
+      </div>
+    </section>
+
+    <section class="panel positions-panel">
+      <h2>Redeem Edilebilir Pozisyonlar</h2>
+      <div id="positionsContainer">
+        <table id="positionsTable">
+          <thead>
+            <tr>
+              <th>Market</th>
+              <th>Outcome</th>
+              <th>Size</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody id="positionsBody">
+          </tbody>
+        </table>
+        <p id="positionsEmpty" class="empty-msg">Veri yok.</p>
+      </div>
+    </section>
+
+    <section class="panel log-panel">
+      <h2>İşlem Geçmişi</h2>
+      <ul id="activityLog"></ul>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
